@@ -1,0 +1,25 @@
+name: Build APT Repo
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dpkg-dev
+        run: sudo apt-get update && sudo apt-get install -y dpkg-dev bzip2 gzip
+      - name: Generate Packages
+        run: |
+          mkdir -p debs
+          dpkg-scanpackages -m ./debs > Packages
+          bzip2 -fks Packages
+          gzip -fkn Packages
+      - name: Commit & Push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add Packages Packages.bz2 Packages.gz
+          git commit -m "Auto update Packages" || exit 0
+          git push

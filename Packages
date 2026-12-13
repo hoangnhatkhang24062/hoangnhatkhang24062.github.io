@@ -1,0 +1,190 @@
+Package: com.exile90.icleanerpro
+Version: 7.10.0
+Architecture: iphoneos-arm64
+Maintainer: Ivano Bilenchi <support@ib-soft.net>
+Depends: firmware (>= 4.0), findutils, apt | apt7
+Conflicts: org.altervista.exilecom.icleaner
+Replaces: org.altervista.exilecom.icleaner
+Filename: ./debs/com.exile90.icleanerpro_7.10.0_iphoneos-arm64.deb
+Size: 1259402
+MD5sum: 6bf10790aabb8bf265fd84726c967a9b
+SHA1: d0c239d59f2a9d4aa291e9048fc4614c7db59dce
+SHA256: a1e8934fc9cb6eed5a1d39ba4c62fcf4e0125cbb1c085339fa4aa93d645e70fe
+Section: Utilities
+Homepage: http://ib-soft.net/icleaner
+Description: The first real iOS system cleanup and management utility
+Author: Ivano Bilenchi <support@ib-soft.net>
+Depiction: http://ib-soft.net/depictions/?pkgId=com.exile90.icleanerpro
+Icon: https://raw.githubusercontent.com/ichitaso/file/refs/heads/main/images/Icons/iCleaner.png
+Name: iCleaner Pro
+
+Package: com.megadev.sentinel
+Version: 1.3.1
+Architecture: iphoneos-arm64
+Maintainer: MegaDev
+Installed-Size: 752
+Depends: mobilesubstrate, ws.hbang.common, preferenceloader, com.opa334.ccsupport
+Filename: ./debs/com.megadev.sentinel_1.3.1_iphoneos-arm64.deb
+Size: 77256
+MD5sum: b33eecaea2d7a253ed69e512c9eba797
+SHA1: 873d3487482f746758b983a5424448aa83a96a07
+SHA256: 2ad5be043c17d9edcdc9aa38b9ef9116463c1ec51044ea375bd3f831626c6d68
+Section: Tweaks
+Description: Stop losing your jailbreak when your battery dies!
+Author: MegaDev
+Name: Sentinel
+
+Package: com.rpgfarm.a-shields
+Version: 1.7
+Architecture: iphoneos-arm64
+Maintainer: Baw Appie <pp121324@gmail.com>
+Installed-Size: 372
+Depends: mobilesubstrate, ws.hbang.alderis (>= 1.2)
+Filename: ./debs/com.rpgfarm.a-shields.deb
+Size: 50306
+MD5sum: 1618bf8462218c6d07c171006ec48982
+SHA1: 49ea0d60f3e53ae1b0367ef7fedf1cdca4899c42
+SHA256: eb0fbe0dd91776a8bb05a92f50ab16434938e4645c4f693cbb6288a03cc3c773
+Section: Tweaks
+Description: Protect your device
+Author: Baw Appie <pp121324@gmail.com>
+Name: A-Shields
+
+Package: com.rpgfarm.simpledateview
+Version: 1.0.1
+Architecture: iphoneos-arm64
+Maintainer: Baw Appie <pp121324@gmail.com>
+Installed-Size: 200
+Depends: mobilesubstrate, com.peterdev.libpddokdo
+Filename: ./debs/com.rpgfarm.simpledateview.deb
+Size: 7032
+MD5sum: 0202e15e3efc206445b12ea009f0a014
+SHA1: b5af2bb7b8754bdff5dcd7a433691996b7437d85
+SHA256: da134fcf029fa73cacab23782630eb65db52ac28dcef574eb9c2e2ae7744726c
+Section: Tweaks
+Description: Simple date view
+Author: Baw Appie <pp121324@gmail.com>
+Name: BawAppie Simple DateView
+
+Package: dev.traurige.batterybuddy
+Version: 1.3.5
+Architecture: iphoneos-arm64
+Maintainer: Traurige <hello@traurige.dev>
+Installed-Size: 432
+Depends: firmware (>= 13.0), mobilesubstrate, preferenceloader
+Conflicts: love.litten.batterybuddy
+Filename: ./debs/dev.traurige.batterybuddy_1.3.5_iphoneos-arm64.deb
+Size: 36712
+MD5sum: cc6961e7809026f7a49c102a395509e4
+SHA1: a294d55e74a07a4aef183eff7aa09fe6d092908c
+SHA256: f8a4b362aca4dafa42b14de3cee1873c607c2f8863c7381c26919afb0c0e0705
+Section: Tweaks
+Description: Battery indicator, but cute
+Author: Traurige & neilsardesai <hello@traurige.dev>
+Name: BatteryBuddy
+
+Package: dev.traurige.eneko
+Version: 1.4
+Architecture: iphoneos-arm64
+Maintainer: Traurige <hello@traurige.dev>
+Installed-Size: 400
+Depends: firmware (>= 14.0), mobilesubstrate, preferenceloader, com.mrgcgamer.libgcuniversal
+Conflicts: love.litten.eneko
+Filename: ./debs/dev.traurige.eneko_1.4_iphoneos-arm64.deb
+Size: 29412
+MD5sum: 5f8443d3c14f4aae25ca21afcfbbd111
+SHA1: d6058f80495ba85ed95dbe2fdd16b157cd9a0cdc
+SHA256: 4de3760346d7c2baed4f200f38c60e1d2ae735406ec62b27ed3f45f9831f1eb1
+Section: Tweaks
+Description: Live wallpapers for iOS
+Author: Traurige <hello@traurige.dev>
+Name: Eneko
+
+Package: dylv.liquidass
+Version: 0.0.9a
+Architecture: iphoneos-arm64
+Maintainer: dylv
+Installed-Size: 4176
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 14.0), preferenceloader
+Filename: ./debs/dylv.liquidass_0.0.9a_iphoneos-arm64.deb
+Size: 1431590
+MD5sum: 0e385fb4de26ebf2755ff95b08f8e298
+SHA1: 53e4b745780eb049455d8e4bb97200b9123aaa1e
+SHA256: 35f04238f7cde9ba734d82f66196a56522091da9df0b41d8f6c9866196c37455
+Section: Tweaks
+Description: next level diarrhea
+Author: dylv
+Icon: https://winaviation.github.io/repo/depictions/dylv.liquidass/icon.png
+Name: Liquid (Gl)ass
+
+Package: dylv.liquidass
+Version: 0.0.9a
+Architecture: iphoneos-arm
+Maintainer: dylv
+Installed-Size: 4176
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 14.0), preferenceloader
+Filename: ./debs/dylv.liquidass_0.0.9a_iphoneos-arm.deb
+Size: 1431614
+MD5sum: 8015a700f6dd6e53df3505a40b17cc7e
+SHA1: df9f3a4befb24d502aab174f9cf1d1f03f1b2ae4
+SHA256: 82f03b6ca6c6aabdedd72fa5ad09f8ad634d286d2fe1363932e5cc761554df2d
+Section: Tweaks
+Description: next level diarrhea
+Author: dylv
+Icon: https://winaviation.github.io/repo/depictions/dylv.liquidass/icon.png
+Name: Liquid (Gl)ass
+
+Package: dylv.liquidass
+Version: 0.0.9a
+Architecture: iphoneos-arm64e
+Maintainer: dylv
+Installed-Size: 4176
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 14.0), preferenceloader
+Filename: ./debs/dylv.liquidass_0.0.9a_iphoneos-arm64e.deb
+Size: 1431672
+MD5sum: 1e62b50d090b6901b2b00dce8879dd91
+SHA1: c9469c399b30db1ad9170a5fabda179c17519647
+SHA256: 757bcac36ea8a4e2063cbe7bc9615046dcf987b77062388e3bdf0db4dfeee898
+Section: Tweaks
+Description: next level diarrhea
+Author: dylv
+Icon: https://winaviation.github.io/repo/depictions/dylv.liquidass/icon.png
+Name: Liquid (Gl)ass
+
+Package: org.coolstar.sileo
+Version: 2.5.1
+Architecture: iphoneos-arm64
+Maintainer: Amy While <me@anamy.gay>
+Depends: firmware (>= 11.0), firmware(>=12.2) | org.swift.libswift (>=5.0), coreutils (>= 8.30-1), dpkg (>= 1.19.4-1), apt (>= 1.8.2), libzstd1
+Filename: ./debs/org.coolstar.sileo_2.5.1_iphoneos-arm64.deb
+Size: 2909972
+MD5sum: 1a63e7c8df30e616f11977a1fcb13797
+SHA1: c2ea7d3cd4f11a9a0f74c115d19df07c3e62f13f
+SHA256: 8e3c90e5a7d32f4ca207a0ac30d3cfa8a13dca86a2b4e11cb3f9e5c68d7bc97a
+Section: Packaging
+Description: A modern APT package manager frontend
+Author: Amy While <me@anamy.gay>
+Icon: https://getsileo.app/img/icon.png
+Name: Sileo
+Sileodepiction: https://featuredpage.getsileo.app/depiction.json
+
+Package: xyz.willy.zebra
+Version: 1.1.36
+Architecture: iphoneos-arm64
+Maintainer: Zebra Team <team@getzbra.com>
+Installed-Size: 6992
+Depends: dpkg, uikittools, firmware (>= 9.0)
+Filename: ./debs/xyz.willy.zebra_1.1.36_iphoneos-arm64.deb
+Size: 3616770
+MD5sum: c1c8b8e34c2c487e3cdc0777e56d75c3
+SHA1: f523952806f971e44420114cef818a6c0554551f
+SHA256: 91900ce44684a2b163b0f887609fff95e3296f58d35b82a83ebb351d46b01052
+Section: Packaging
+Description: A Useful Package Manager
+Tag: compatible::9.0-16.6
+Author: Zebra Team <team@getzbra.com>
+Depiction: https://getzbra.com/repo/depictions/xyz.willy.Zebra/
+Icon: file:///Applications/Zebra.app/AppIcon60x60@3x.png
+Name: Zebra
+Support: https://getzbra.com/repo/depictions/xyz.willy.Zebra/bug_report.html
+

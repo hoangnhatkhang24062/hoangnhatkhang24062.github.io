@@ -168,23 +168,3 @@ Icon: https://getsileo.app/img/icon.png
 Name: Sileo
 Sileodepiction: https://featuredpage.getsileo.app/depiction.json
 
-Package: xyz.willy.zebra
-Version: 1.1.36
-Architecture: iphoneos-arm64
-Maintainer: Zebra Team <team@getzbra.com>
-Installed-Size: 6992
-Depends: dpkg, uikittools, firmware (>= 9.0)
-Filename: ./debs/xyz.willy.zebra_1.1.36_iphoneos-arm64.deb
-Size: 3616770
-MD5sum: c1c8b8e34c2c487e3cdc0777e56d75c3
-SHA1: f523952806f971e44420114cef818a6c0554551f
-SHA256: 91900ce44684a2b163b0f887609fff95e3296f58d35b82a83ebb351d46b01052
-Section: Packaging
-Description: A Useful Package Manager
-Tag: compatible::9.0-16.6
-Author: Zebra Team <team@getzbra.com>
-Depiction: https://getzbra.com/repo/depictions/xyz.willy.Zebra/
-Icon: file:///Applications/Zebra.app/AppIcon60x60@3x.png
-Name: Zebra
-Support: https://getzbra.com/repo/depictions/xyz.willy.Zebra/bug_report.html
-

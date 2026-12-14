@@ -5,115 +5,240 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jb by meomeo Repo</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #f5f5f7;
-            color: #1d1d1f;
+            background: radial-gradient(circle at top, #1b2735 0%, #090a0f 100%);
+            color: #f5f5f7;
             text-align: center;
-            padding: 40px 20px;
+            padding: 40px 15px;
             margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
         }
+        /* Hiệu ứng tuyết rơi */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        /* Khung chứa chính hiệu ứng kính mờ */
         .container {
-            max-width: 500px;
-            background: #ffffff;
+            position: relative;
+            z-index: 2;
+            max-width: 480px;
+            background: rgba(28, 28, 30, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             margin: 0 auto;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 32px 24px;
+            border-radius: 26px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
         }
         .repo-logo {
-            width: 85px;
-            height: 85px;
-            border-radius: 20px;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            width: 90px;
+            height: 90px;
+            border-radius: 22px;
+            margin-bottom: 14px;
+            box-shadow: 0 8px 24px rgba(0, 122, 255, 0.35);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            transition: transform 0.3s ease;
         }
-        h1 { font-size: 26px; margin: 5px 0; color: #007aff; }
-        h2 { font-size: 16px; font-weight: 600; margin: 15px 0; color: #333; line-height: 1.4; }
-        p { font-size: 14px; color: #86868b; line-height: 1.5; }
-        .section-label {
+        .repo-logo:hover {
+            transform: scale(1.06) rotate(3deg);
+        }
+        h1 {
+            font-size: 26px;
+            margin: 5px 0;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
             font-size: 13px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+        p {
+            font-size: 14px;
+            color: #a1a1aa;
+            line-height: 1.5;
+            margin: 8px 0 18px;
+        }
+        .section-label {
+            font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: #86868b;
-            margin: 25px 0 12px;
+            letter-spacing: 1.2px;
+            color: #8e8e93;
+            margin: 26px 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
-        .btn-container { display: flex; flex-direction: column; gap: 12px; }
+        .section-label::before, .section-label::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
         .btn {
             display: block;
             padding: 14px;
-            font-size: 16px;
-            font-weight: bold;
+            font-size: 15px;
+            font-weight: 700;
             text-decoration: none;
-            border-radius: 12px;
-            transition: all 0.2s ease;
+            border-radius: 14px;
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
             cursor: pointer;
-            border: none;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
         }
-        .btn-sileo { background-color: #4e3ae4; color: white; }
-        .btn-sileo:hover { background-color: #3b28c2; }
-        .btn-zebra { background-color: #f39c12; color: white; }
-        .btn-zebra:hover { background-color: #d6860b; }
-        .btn-irisin { background-color: #00a86b; color: white; }
-        .btn-irisin:hover { background-color: #008756; }
-        .btn-esign { background-color: #1c1c1e; color: white; }
-        .btn-esign:hover { background-color: #000000; }
-        .btn-ksign { background-color: #10b981; color: white; }
-        .btn-ksign:hover { background-color: #059669; }
-        .btn-feather { background-color: #ff3b30; color: white; }
-        .btn-feather:hover { background-color: #d63026; }
-        .btn-altstore { background-color: #007aff; color: white; }
-        .btn-altstore:hover { background-color: #0062cc; }
-        .btn-sidestore { background-color: #6c5ce7; color: white; }
-        .btn-sidestore:hover { background-color: #5546c9; }
-        .btn-copy { background-color: #636366; color: white; }
-        .btn-copy:hover { background-color: #48484a; }
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        /* Màu sắc các nút */
+        .btn-sileo { background: linear-gradient(135deg, #5e48f5, #4330c9); }
+        .btn-zebra { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .btn-irisin { background: linear-gradient(135deg, #10b981, #059669); }
+        
+        .btn-esign { background: linear-gradient(135deg, #2c2c2e, #1c1c1e); border-color: rgba(255,255,255,0.18); }
+        .btn-ksign { background: linear-gradient(135deg, #14b8a6, #0d9488); }
+        .btn-feather { background: linear-gradient(135deg, #ff453a, #d70015); }
+        .btn-altstore { background: linear-gradient(135deg, #0a84ff, #005bb5); }
+        .btn-sidestore { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+        .btn-copy { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(5px); }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <img src="CydiaIcon.png" alt="Logo" class="repo-logo">
-    <h1>hoangnhatkhang24062</h1>
-    <h2>Jailbreak-15-16-arm64-rootless roothide rootful</h2>
-    <p>Repo by meomeo240615 (hoangnhatkhang)<br>Many useful tweak that all at this repo</p>
-    <h3 style="color: #555; font-size: 16px;">Jb by meomeo</h3>
+    <canvas id="snow-canvas"></canvas>
 
-    <div class="section-label">Jailbreak Repo</div>
-    <div class="btn-container">
-        <a class="btn btn-sileo" href="sileo://source/https://hoangnhatkhang24062.github.io">Add to Sileo</a>
-        <a class="btn btn-zebra" href="zbra://sources/add/https://hoangnhatkhang24062.github.io">Add to Zebra</a>
-        <a class="btn btn-irisin" href="irisin://add-repo?url=https://hoangnhatkhang24062.github.io">Add to Irisin</a>
+    <div class="container">
+        <img src="CydiaIcon.png" alt="Logo" class="repo-logo">
+        <h1>hoangnhatkhang24062</h1>
+        <div class="badge">iOS 15 - 16 • arm64 • Rootless / Roothide / Rootful</div>
+        <p>Repo by <strong>meomeo240615</strong><br>Kho lưu trữ Tweak & IPA chất lượng cao</p>
+
+        <div class="section-label">Jailbreak Repo</div>
+        <div class="btn-container">
+            <a class="btn btn-sileo" href="sileo://source/https://hoangnhatkhang24062.github.io">Add to Sileo</a>
+            <a class="btn btn-zebra" href="zbra://sources/add/https://hoangnhatkhang24062.github.io">Add to Zebra</a>
+            <a class="btn btn-irisin" href="irisin://add-repo?url=https://hoangnhatkhang24062.github.io">Add to Irisin</a>
+        </div>
+
+        <div class="section-label">IPA Source (No-JB / Sideload)</div>
+        <div class="btn-container">
+            <a class="btn btn-esign" href="esign://addsource?url=https://hoangnhatkhang24062.github.io/apps.json">Add to ESign</a>
+            <a class="btn btn-ksign" href="ksign://source/https://hoangnhatkhang24062.github.io/apps.json">Add to KSign</a>
+            <a class="btn btn-feather" href="feather://source/https://hoangnhatkhang24062.github.io/apps.json">Add to Feather</a>
+            <a class="btn btn-altstore" href="altstore://source?url=https://hoangnhatkhang24062.github.io/apps.json">Add to AltStore</a>
+            <a class="btn btn-sidestore" href="sidestore://source?url=https://hoangnhatkhang24062.github.io/apps.json">Add to SideStore</a>
+            <button class="btn btn-copy" onclick="copyUrl(this)">📋 Copy IPA Source URL</button>
+        </div>
     </div>
 
-    <div class="section-label">IPA Source (No-JB / Sideload)</div>
-    <div class="btn-container">
-        <a class="btn btn-esign" href="esign://addsource?url=https://hoangnhatkhang24062.github.io/apps.json">Add to ESign</a>
-        <a class="btn btn-ksign" href="ksign://source/hoangnhatkhang24062.github.io/apps.json">Add to KSign</a>
-        <a class="btn btn-feather" href="feather://hoangnhatkhang24062.github.io/apps.json">Add to Feather</a>
-        <button class="btn btn-copy" onclick="copyUrl(this)">Copy IPA Source URL</button>
-    </div>
-</div>
+    <script>
+        // 1. Hàm Copy đúng link apps.json
+        function copyUrl(btn) {
+            const url = 'https://hoangnhatkhang24062.github.io/apps.json';
+            navigator.clipboard.writeText(url).then(() => {
+                btn.innerText = '✓ Đã copy link nguồn IPA!';
+                btn.style.background = '#28a745';
+                setTimeout(() => {
+                    btn.innerText = '📋 Copy IPA Source URL';
+                    btn.style.background = 'rgba(255, 255, 255, 0.1)';
+                }, 2000);
+            }).catch(() => {
+                // Dự phòng cho trình duyệt cũ
+                const ta = document.createElement('textarea');
+                ta.value = url;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                btn.innerText = '✓ Đã copy link nguồn IPA!';
+                btn.style.background = '#28a745';
+                setTimeout(() => {
+                    btn.innerText = '📋 Copy IPA Source URL';
+                    btn.style.background = 'rgba(255, 255, 255, 0.1)';
+                }, 2000);
+            });
+        }
 
-<script>
-function copyUrl(btn) {
-    const url = 'https://hoangnhatkhang24062.github.io';
-    const ta = document.createElement('textarea');
-    ta.value = url;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    
-    btn.innerText = '✓ Đã copy link nguồn IPA!';
-    btn.style.backgroundColor = '#28a745';
-    setTimeout(() => {
-        btn.innerText = 'Copy IPA Source URL';
-        btn.style.backgroundColor = '#636366';
-    }, 2000);
-}
-</script>
+        // 2. Hiệu ứng tuyết rơi mượt mà (Canvas)
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
 
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const snowflakes = [];
+        const snowflakeCount = 80; // Số lượng bông tuyết
+
+        for (let i = 0; i < snowflakeCount; i++) {
+            snowflakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 3 + 1,
+                speedY: Math.random() * 1 + 0.5,
+                speedX: Math.random() * 0.6 - 0.3,
+                opacity: Math.random() * 0.6 + 0.3
+            });
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            for (let flake of snowflakes) {
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+                ctx.fill();
+
+                flake.y += flake.speedY;
+                flake.x += flake.speedX;
+
+                if (flake.y > height) {
+                    flake.y = -5;
+                    flake.x = Math.random() * width;
+                }
+                if (flake.x > width) flake.x = 0;
+                if (flake.x < 0) flake.x = width;
+            }
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+    </script>
 </body>
 </html>

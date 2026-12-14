@@ -28,29 +28,18 @@
             margin-bottom: 15px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
-        h1 {
-            font-size: 26px;
-            margin: 5px 0;
-            color: #007aff;
-        }
-        h2 {
-            font-size: 16px;
-            font-weight: 600;
-            margin: 15px 0;
-            color: #333;
-            line-height: 1.4;
-        }
-        p {
-            font-size: 14px;
+        h1 { font-size: 26px; margin: 5px 0; color: #007aff; }
+        h2 { font-size: 16px; font-weight: 600; margin: 15px 0; color: #333; line-height: 1.4; }
+        p { font-size: 14px; color: #86868b; line-height: 1.5; }
+        .section-label {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
             color: #86868b;
-            line-height: 1.5;
+            margin: 25px 0 12px;
         }
-        .btn-container {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-top: 30px;
-        }
+        .btn-container { display: flex; flex-direction: column; gap: 12px; }
         .btn {
             display: block;
             padding: 14px;
@@ -59,47 +48,72 @@
             text-decoration: none;
             border-radius: 12px;
             transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
         }
-        .btn-sileo {
-            background-color: #4e3ae4;
-            color: white;
-        }
-        .btn-sileo:hover {
-            background-color: #3b28c2;
-        }
-        .btn-zebra {
-            background-color: #f39c12;
-            color: white;
-        }
-        .btn-zebra:hover {
-            background-color: #d6860b;
-        }
-        .btn-irisin {
-            background-color: #00a86b;
-            color: white;
-        }
-        .btn-irisin:hover {
-            background-color: #008756;
-        }
+        .btn-sileo { background-color: #4e3ae4; color: white; }
+        .btn-sileo:hover { background-color: #3b28c2; }
+        .btn-zebra { background-color: #f39c12; color: white; }
+        .btn-zebra:hover { background-color: #d6860b; }
+        .btn-irisin { background-color: #00a86b; color: white; }
+        .btn-irisin:hover { background-color: #008756; }
+        .btn-esign { background-color: #1c1c1e; color: white; }
+        .btn-esign:hover { background-color: #000000; }
+        .btn-ksign { background-color: #10b981; color: white; }
+        .btn-ksign:hover { background-color: #059669; }
+        .btn-feather { background-color: #ff3b30; color: white; }
+        .btn-feather:hover { background-color: #d63026; }
+        .btn-altstore { background-color: #007aff; color: white; }
+        .btn-altstore:hover { background-color: #0062cc; }
+        .btn-sidestore { background-color: #6c5ce7; color: white; }
+        .btn-sidestore:hover { background-color: #5546c9; }
+        .btn-copy { background-color: #636366; color: white; }
+        .btn-copy:hover { background-color: #48484a; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <!-- Hiển thị tệp ảnh CydiaIcon.png có sẵn của bạn -->
     <img src="CydiaIcon.png" alt="Logo" class="repo-logo">
-    
     <h1>hoangnhatkhang24062</h1>
     <h2>Jailbreak-15-16-arm64-rootless roothide rootful</h2>
     <p>Repo by meomeo240615 (hoangnhatkhang)<br>Many useful tweak that all at this repo</p>
     <h3 style="color: #555; font-size: 16px;">Jb by meomeo</h3>
 
+    <div class="section-label">Jailbreak Repo</div>
     <div class="btn-container">
         <a class="btn btn-sileo" href="sileo://source/https://hoangnhatkhang24062.github.io">Add to Sileo</a>
         <a class="btn btn-zebra" href="zbra://sources/add/https://hoangnhatkhang24062.github.io">Add to Zebra</a>
         <a class="btn btn-irisin" href="irisin://add-repo?url=https://hoangnhatkhang24062.github.io">Add to Irisin</a>
     </div>
+
+    <div class="section-label">IPA Source (No-JB / Sideload)</div>
+    <div class="btn-container">
+        <a class="btn btn-esign" href="esign://addsource?url=https://hoangnhatkhang24062.github.io/apps.json">Add to ESign</a>
+        <a class="btn btn-ksign" href="ksign://source/hoangnhatkhang24062.github.io/apps.json">Add to KSign</a>
+        <a class="btn btn-feather" href="feather://hoangnhatkhang24062.github.io/apps.json">Add to Feather</a>
+        <button class="btn btn-copy" onclick="copyUrl(this)">Copy IPA Source URL</button>
+    </div>
 </div>
+
+<script>
+function copyUrl(btn) {
+    const url = 'https://hoangnhatkhang24062.github.io';
+    const ta = document.createElement('textarea');
+    ta.value = url;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    
+    btn.innerText = '✓ Đã copy link nguồn IPA!';
+    btn.style.backgroundColor = '#28a745';
+    setTimeout(() => {
+        btn.innerText = 'Copy IPA Source URL';
+        btn.style.backgroundColor = '#636366';
+    }, 2000);
+}
+</script>
 
 </body>
 </html>

@@ -2,9 +2,12 @@ name: Convert IPA to DEB & Update Repo
 
 on:
   push:
+    branches:
+      - main
     paths:
       - 'ipas/*.ipa'
       - 'ipas/*.tipa'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,6 +18,8 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Install tools
         run: brew install ldid dpkg
@@ -37,11 +42,9 @@ jobs:
             exec_name=$(defaults read "$(pwd)/$app_path/Info.plist" CFBundleExecutable 2>/dev/null || basename "$app_name" .app)
             raw_bundle_id=$(defaults read "$(pwd)/$app_path/Info.plist" CFBundleIdentifier 2>/dev/null || echo "com.khang.$clean_name")
             
-            # Ép Bundle ID về chữ thường để đúng chuẩn dpkg/Sileo
             bundle_id=$(echo "$raw_bundle_id" | tr '[:upper:]' '[:lower:]' | tr -cd '[:alnum:].-')
             version=$(defaults read "$(pwd)/$app_path/Info.plist" CFBundleShortVersionString 2>/dev/null || echo "1.0.0")
 
-            # Giữ lại entitlements gốc khi fake-sign
             ldid -e "$app_path/$exec_name" > ent.plist 2>/dev/null || true
             if [ -s ent.plist ]; then
               ldid -Sent.plist "$app_path/$exec_name"
@@ -53,7 +56,6 @@ jobs:
             mkdir -p build_deb/var/jb/Applications
             cp -R "$app_path" build_deb/var/jb/Applications/
             
-            # Phân quyền chuẩn: 755 cho thư mục & file chạy, 644 cho file thường
             chmod -R u=rwX,go=rX "build_deb/var/jb/Applications/$app_name"
             chmod 0755 "build_deb/var/jb/Applications/$app_name/$exec_name"
 
@@ -68,7 +70,6 @@ jobs:
 
       - name: Update Packages
         run: |
-          # Bỏ dấu ./ để đường dẫn là debs/ten_file.deb
           dpkg-scanpackages -m debs > Packages
           gzip -c Packages > Packages.gz
           bzip2 -c Packages > Packages.bz2
@@ -77,7 +78,7 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add .
+          git add debs/ Packages Packages.gz Packages.bz2
           git commit -m "Auto convert IPA & update Packages" || exit 0
-          git pull --rebase
-          git push
+          git pull --rebase origin main
+          git push origin main

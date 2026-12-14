@@ -5,7 +5,6 @@ on:
     types: [published]
   workflow_dispatch:
 
-# Khóa hàng đợi: Ép chạy từng cái một, cấm chạy song song gây đụng độ file Packages
 concurrency:
   group: repo-update-lock
   cancel-in-progress: false

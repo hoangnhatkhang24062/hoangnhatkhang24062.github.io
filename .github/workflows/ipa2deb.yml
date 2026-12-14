@@ -1,0 +1,84 @@
+name: Convert IPA to DEB & Update Repo
+
+on:
+  push:
+    paths:
+      - 'ipas/*.ipa'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: brew install ldid dpkg
+
+      - name: Convert IPA to DEB
+        run: |
+          mkdir -p debs
+          for ipa in ipas/*.ipa; do
+            [ -e "$ipa" ] || continue
+            filename=$(basename "$ipa" .ipa)
+            clean_name=$(echo "$filename" | tr -cd '[:alnum:]._-' | tr '[:upper:]' '[:lower:]')
+            
+            rm -rf work build_deb
+            unzip -q "$ipa" -d work
+            app_path=$(find work/Payload -maxdepth 1 -name "*.app" | head -n 1)
+            app_name=$(basename "$app_path")
+            exec_name=$(defaults read "$(pwd)/$app_path/Info.plist" CFBundleExecutable 2>/dev/null || basename "$app_name" .app)
+            bundle_id=$(defaults read "$(pwd)/$app_path/Info.plist" CFBundleIdentifier 2>/dev/null || echo "com.khang.$clean_name")
+            version=$(defaults read "$(pwd)/$app_path/Info.plist" CFBundleShortVersionString 2>/dev/null || echo "1.0.0")
+
+            ldid -S "$app_path/$exec_name"
+
+            mkdir -p build_deb/DEBIAN
+            mkdir -p build_deb/var/jb/Applications
+            cp -R "$app_path" build_deb/var/jb/Applications/
+            chmod -R 0755 "build_deb/var/jb/Applications/$app_name"
+
+            cat <<EOF > build_deb/DEBIAN/control
+          Package: $bundle_id
+          Name: ${app_name%.app}
+          Version: $version
+          Architecture: iphoneos-arm64
+          Description: Converted from IPA
+          Maintainer: hoangnhatkhang24062
+          Author: hoangnhatkhang24062
+          Section: Applications
+          EOF
+
+            cat <<EOF > build_deb/DEBIAN/postinst
+          #!/bin/sh
+          /var/jb/usr/bin/uicache -p "/var/jb/Applications/$app_name"
+          exit 0
+          EOF
+
+            cat <<EOF > build_deb/DEBIAN/postrm
+          #!/bin/sh
+          /var/jb/usr/bin/uicache -u "/var/jb/Applications/$app_name"
+          exit 0
+          EOF
+
+            chmod 0755 build_deb/DEBIAN/postinst build_deb/DEBIAN/postrm
+            dpkg-deb -b build_deb "debs/${clean_name}_${version}_iphoneos-arm64.deb"
+            rm -rf work build_deb "$ipa"
+          done
+
+      - name: Update Packages
+        run: |
+          dpkg-scanpackages -m ./debs > Packages
+          gzip -c Packages > Packages.gz
+          bzip2 -c Packages > Packages.bz2
+
+      - name: Commit and Push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add .
+          git commit -m "Auto convert IPA & update Packages" || exit 0
+          git push

@@ -1,0 +1,25 @@
+{
+  "name": "Jb by meomeo IPA Source",
+  "identifier": "com.hoangnhatkhang24062.ipasource",
+  "subtitle": "IPA Source by meomeo240615",
+  "description": "Kho ứng dụng IPA No-JB / Sideload",
+  "iconURL": "https://github.io/CydiaIcon.png",
+  "website": "https://github.io",
+  "apps": [
+    {
+      "name": "AirTroller",
+      "bundleIdentifier": "net.sourceloc.AirTroller",
+      "developerName": "hoangnhatkhang24062",
+      "subtitle": "IPA by meomeo",
+      "version": "1.1.1",
+      "versionDate": "2026-12-14T04:23:13Z",
+      "versionDescription": "Phiên bản 1.1.1",
+      "downloadURL": "https://github.io/ipas/AirTroller-1.1.1.ipa",
+      "localizedDescription": "Ứng dụng AirTroller từ repo hoangnhatkhang24062.",
+      "iconURL": "https://github.io/CydiaIcon.png",
+      "tintColor": "#007AFF",
+      "size": 782388
+    }
+  ],
+  "news": []
+}

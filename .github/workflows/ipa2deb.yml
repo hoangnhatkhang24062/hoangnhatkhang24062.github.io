@@ -26,10 +26,13 @@ jobs:
           ref: main
 
       - name: Install tools
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           sudo apt-get update
-          sudo apt-get install -y dpkg-dev unzip curl
-          sudo curl -fsSL https://github.com -o /usr/local/bin/ldid
+          sudo apt-get install -y dpkg-dev unzip gh
+          gh release download --repo ProcursusTeam/ldid --pattern "ldid_linux_x86_64" -O /tmp/ldid
+          sudo mv /tmp/ldid /usr/local/bin/ldid
           sudo chmod +x /usr/local/bin/ldid
 
       - name: Convert IPA to DEB

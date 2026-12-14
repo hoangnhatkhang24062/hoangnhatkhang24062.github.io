@@ -1,7 +1,18 @@
 name: Build APT Repo
+
 on:
   push:
     branches: [ main ]
+    paths:
+      - 'debs/*.deb'
+  workflow_dispatch:
+
+concurrency:
+  group: repo-update-lock
+  cancel-in-progress: false
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -19,7 +30,8 @@ jobs:
       - name: Commit & Push
         run: |
           git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
+          git config user.email "actions@github.com"
           git add Packages Packages.bz2 Packages.gz
           git commit -m "Auto update Packages" || exit 0
-          git push
+          git pull --rebase -X theirs origin main
+          git push origin main

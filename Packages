@@ -1,3 +1,39 @@
+Package: app.enmity.dev
+Version: 2.2.6
+Architecture: iphoneos-arm64
+Maintainer: Rosie
+Installed-Size: 432
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: ./debs/Enmity.Rootless.deb
+Size: 77646
+MD5sum: 7b7e021c92d128ab0697faae91f6335c
+SHA1: 74ee3009cdf04dde1913e3fba612b3a266f223bf
+SHA256: c930421223a9e876c4bad58a03b534e461e1b497904d1b10cc8b48e36282c0b9
+Section: Tweaks
+Description: The power of addons, all in your hand.
+Author: Zoey & Eternal
+Icon: https://enmity-mod.github.io/repo/icons/Enmity.png
+Name: Enmity (Dev)
+Sileodepiction: https://enmity-mod.github.io/repo/depictions/enmity.json
+
+Package: app.enmity.dev
+Version: 2.2.6
+Architecture: iphoneos-arm
+Maintainer: Rosie
+Installed-Size: 432
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: ./debs/Enmity.Development.deb
+Size: 77528
+MD5sum: 554a6f86f78da9f2f10f8fb5b6e17993
+SHA1: 62ca0d2577352249cf444f3775a6ddb1ec63c8bf
+SHA256: 29d9b34b4223b09ee6a9ee0c1e6dbb0ce79ae42d6bf48753b67062ecce47ccc5
+Section: Tweaks
+Description: The power of addons, all in your hand.
+Author: Zoey & Eternal
+Icon: https://enmity-mod.github.io/repo/icons/Enmity.png
+Name: Enmity (Dev)
+Sileodepiction: https://enmity-mod.github.io/repo/depictions/enmity.json
+
 Package: com.Alfie.TrollInstallerX
 Version: 1.0.3
 Architecture: iphoneos-arm64
@@ -11,6 +47,22 @@ Section: Applications
 Description: Converted from IPA
 Author: hoangnhatkhang24062
 Name: TrollInstallerX
+
+Package: com.eevee.spotify
+Version: 7.5.1
+Architecture: iphoneos-arm64
+Maintainer: jaydenjcpy
+Installed-Size: 27408
+Depends: dev.theos.orion (>= 1.0.0), firmware (>= 16.1)
+Filename: ./debs/com.eevee.spotify_7.5.1_iphoneos-arm64.deb
+Size: 2849076
+MD5sum: e7f7a024e786c47285f033d6a26d9514
+SHA1: f10d81ac4e8c2b3d8fae56d8e4b60e4e36dfec4c
+SHA256: 1172f84311bb79b959f0fe844ef3a8cb204a77bb007a018a90cff8b035ea94b4
+Section: Tweaks
+Description: A tweak to get Spotify Premium for free, just like Spotilife
+Author: Eevee
+Name: EeveeSpotify
 
 Package: com.exile90.icleanerpro
 Version: 7.10.0

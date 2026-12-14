@@ -2,8 +2,13 @@ name: Auto Convert Any Release IPA to DEB
 
 on:
   release:
-    types: [published, edited]
+    types: [published]
   workflow_dispatch:
+
+# Khóa hàng đợi: Ép chạy từng cái một, cấm chạy song song gây đụng độ file Packages
+concurrency:
+  group: repo-update-lock
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -90,5 +95,5 @@ jobs:
           git config user.email "actions@github.com"
           git add debs/ Packages Packages.gz Packages.bz2
           git commit -m "Auto convert Release IPA to DEB & update Packages" || exit 0
-          git pull --rebase origin main
+          git pull --rebase -X theirs origin main
           git push origin main

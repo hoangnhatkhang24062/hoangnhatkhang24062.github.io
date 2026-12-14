@@ -28,33 +28,48 @@ jobs:
             filename="${filename%.*}"
             clean_name=$(echo "$filename" | tr -cd '[:alnum:]._-' | tr '[:upper:]' '[:lower:]')
             
-            rm -rf work build_deb
+            rm -rf work build_deb ent.plist
             unzip -q "$ipa" -d work
             app_path=$(find work/Payload -maxdepth 1 -name "*.app" | head -n 1)
+            [ -z "$app_path" ] && continue
+
             app_name=$(basename "$app_path")
             exec_name=$(defaults read "$(pwd)/$app_path/Info.plist" CFBundleExecutable 2>/dev/null || basename "$app_name" .app)
-            bundle_id=$(defaults read "$(pwd)/$app_path/Info.plist" CFBundleIdentifier 2>/dev/null || echo "com.khang.$clean_name")
+            raw_bundle_id=$(defaults read "$(pwd)/$app_path/Info.plist" CFBundleIdentifier 2>/dev/null || echo "com.khang.$clean_name")
+            
+            # Ép Bundle ID về chữ thường để đúng chuẩn dpkg/Sileo
+            bundle_id=$(echo "$raw_bundle_id" | tr '[:upper:]' '[:lower:]' | tr -cd '[:alnum:].-')
             version=$(defaults read "$(pwd)/$app_path/Info.plist" CFBundleShortVersionString 2>/dev/null || echo "1.0.0")
 
-            ldid -S "$app_path/$exec_name"
+            # Giữ lại entitlements gốc khi fake-sign
+            ldid -e "$app_path/$exec_name" > ent.plist 2>/dev/null || true
+            if [ -s ent.plist ]; then
+              ldid -Sent.plist "$app_path/$exec_name"
+            else
+              ldid -S "$app_path/$exec_name"
+            fi
 
             mkdir -p build_deb/DEBIAN
             mkdir -p build_deb/var/jb/Applications
             cp -R "$app_path" build_deb/var/jb/Applications/
-            chmod -R 0755 "build_deb/var/jb/Applications/$app_name"
+            
+            # Phân quyền chuẩn: 755 cho thư mục & file chạy, 644 cho file thường
+            chmod -R u=rwX,go=rX "build_deb/var/jb/Applications/$app_name"
+            chmod 0755 "build_deb/var/jb/Applications/$app_name/$exec_name"
 
             printf "Package: %s\nName: %s\nVersion: %s\nArchitecture: iphoneos-arm64\nDescription: Converted from IPA\nMaintainer: hoangnhatkhang24062\nAuthor: hoangnhatkhang24062\nSection: Applications\n" "$bundle_id" "${app_name%.app}" "$version" > build_deb/DEBIAN/control
             printf "#!/bin/sh\n/var/jb/usr/bin/uicache -p \"/var/jb/Applications/%s\"\nexit 0\n" "$app_name" > build_deb/DEBIAN/postinst
             printf "#!/bin/sh\n/var/jb/usr/bin/uicache -u \"/var/jb/Applications/%s\"\nexit 0\n" "$app_name" > build_deb/DEBIAN/postrm
 
             chmod 0755 build_deb/DEBIAN/postinst build_deb/DEBIAN/postrm
-            dpkg-deb -b build_deb "debs/${clean_name}_${version}_iphoneos-arm64.deb"
-            rm -rf work build_deb
+            dpkg-deb -Zgzip -b build_deb "debs/${clean_name}_${version}_iphoneos-arm64.deb"
+            rm -rf work build_deb ent.plist
           done
 
       - name: Update Packages
         run: |
-          dpkg-scanpackages -m ./debs > Packages
+          # Bỏ dấu ./ để đường dẫn là debs/ten_file.deb
+          dpkg-scanpackages -m debs > Packages
           gzip -c Packages > Packages.gz
           bzip2 -c Packages > Packages.bz2
 

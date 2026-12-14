@@ -100,23 +100,6 @@ Name: Eneko
 
 Package: dylv.liquidass
 Version: 0.0.9a
-Architecture: iphoneos-arm64
-Maintainer: dylv
-Installed-Size: 4176
-Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 14.0), preferenceloader
-Filename: ./debs/dylv.liquidass_0.0.9a_iphoneos-arm64.deb
-Size: 1431590
-MD5sum: 0e385fb4de26ebf2755ff95b08f8e298
-SHA1: 53e4b745780eb049455d8e4bb97200b9123aaa1e
-SHA256: 35f04238f7cde9ba734d82f66196a56522091da9df0b41d8f6c9866196c37455
-Section: Tweaks
-Description: next level diarrhea
-Author: dylv
-Icon: https://winaviation.github.io/repo/depictions/dylv.liquidass/icon.png
-Name: Liquid (Gl)ass
-
-Package: dylv.liquidass
-Version: 0.0.9a
 Architecture: iphoneos-arm
 Maintainer: dylv
 Installed-Size: 4176
@@ -143,6 +126,23 @@ Size: 1431672
 MD5sum: 1e62b50d090b6901b2b00dce8879dd91
 SHA1: c9469c399b30db1ad9170a5fabda179c17519647
 SHA256: 757bcac36ea8a4e2063cbe7bc9615046dcf987b77062388e3bdf0db4dfeee898
+Section: Tweaks
+Description: next level diarrhea
+Author: dylv
+Icon: https://winaviation.github.io/repo/depictions/dylv.liquidass/icon.png
+Name: Liquid (Gl)ass
+
+Package: dylv.liquidass
+Version: 0.0.9a
+Architecture: iphoneos-arm64
+Maintainer: dylv
+Installed-Size: 4176
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 14.0), preferenceloader
+Filename: ./debs/dylv.liquidass_0.0.9a_iphoneos-arm64.deb
+Size: 1431590
+MD5sum: 0e385fb4de26ebf2755ff95b08f8e298
+SHA1: 53e4b745780eb049455d8e4bb97200b9123aaa1e
+SHA256: 35f04238f7cde9ba734d82f66196a56522091da9df0b41d8f6c9866196c37455
 Section: Tweaks
 Description: next level diarrhea
 Author: dylv

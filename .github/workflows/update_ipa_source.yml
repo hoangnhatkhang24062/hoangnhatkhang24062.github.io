@@ -1,9 +1,15 @@
 name: Auto Update IPA Source
 
 on:
-  push:
-    paths:
-      - 'ipas/*.ipa'
+  workflow_run:
+    workflows: ["Convert IPA to DEB & Update Repo"]
+    types:
+      - completed
+  workflow_dispatch:
+
+concurrency:
+  group: repo-update-lock
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -81,5 +87,5 @@ jobs:
           git config user.email "actions@github.com"
           git add apps.json
           git commit -m "Auto update apps.json" || exit 0
-          git pull --rebase
-          git push
+          git pull --rebase -X theirs origin main
+          git push origin main

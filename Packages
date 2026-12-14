@@ -16,24 +16,6 @@ Icon: https://enmity-mod.github.io/repo/icons/Enmity.png
 Name: Enmity (Dev)
 Sileodepiction: https://enmity-mod.github.io/repo/depictions/enmity.json
 
-Package: app.enmity.dev
-Version: 2.2.6
-Architecture: iphoneos-arm
-Maintainer: Rosie
-Installed-Size: 432
-Depends: mobilesubstrate (>= 0.9.5000)
-Filename: ./debs/Enmity.Development.deb
-Size: 77528
-MD5sum: 554a6f86f78da9f2f10f8fb5b6e17993
-SHA1: 62ca0d2577352249cf444f3775a6ddb1ec63c8bf
-SHA256: 29d9b34b4223b09ee6a9ee0c1e6dbb0ce79ae42d6bf48753b67062ecce47ccc5
-Section: Tweaks
-Description: The power of addons, all in your hand.
-Author: Zoey & Eternal
-Icon: https://enmity-mod.github.io/repo/icons/Enmity.png
-Name: Enmity (Dev)
-Sileodepiction: https://enmity-mod.github.io/repo/depictions/enmity.json
-
 Package: com.Alfie.TrollInstallerX
 Version: 1.0.3
 Architecture: iphoneos-arm64

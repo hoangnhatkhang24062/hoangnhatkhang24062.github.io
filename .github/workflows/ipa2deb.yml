@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'ipas/*.ipa'
+      - 'ipas/*.tipa'
 
 permissions:
   contents: write
@@ -21,9 +22,10 @@ jobs:
       - name: Convert IPA to DEB
         run: |
           mkdir -p debs
-          for ipa in ipas/*.ipa; do
+          for ipa in ipas/*.ipa ipas/*.tipa; do
             [ -e "$ipa" ] || continue
-            filename=$(basename "$ipa" .ipa)
+            filename=$(basename "$ipa")
+            filename="${filename%.*}"
             clean_name=$(echo "$filename" | tr -cd '[:alnum:]._-' | tr '[:upper:]' '[:lower:]')
             
             rm -rf work build_deb

@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -26,7 +26,9 @@ jobs:
           ref: main
 
       - name: Install tools
-        run: brew install ldid dpkg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev unzip ldid
 
       - name: Convert IPA to DEB
         run: |
@@ -43,11 +45,13 @@ jobs:
             [ -z "$app_path" ] && continue
 
             app_name=$(basename "$app_path")
-            exec_name=$(defaults read "$(pwd)/$app_path/Info.plist" CFBundleExecutable 2>/dev/null || basename "$app_name" .app)
-            raw_bundle_id=$(defaults read "$(pwd)/$app_path/Info.plist" CFBundleIdentifier 2>/dev/null || echo "com.khang.$clean_name")
+            plist_path="$(pwd)/$app_path/Info.plist"
+
+            exec_name=$(python3 -c "import plistlib; p=plistlib.load(open('$plist_path','rb')); print(p.get('CFBundleExecutable', '${app_name%.app}'))" 2>/dev/null || basename "$app_name" .app)
+            raw_bundle_id=$(python3 -c "import plistlib; p=plistlib.load(open('$plist_path','rb')); print(p.get('CFBundleIdentifier', 'com.khang.$clean_name'))" 2>/dev/null || echo "com.khang.$clean_name")
+            version=$(python3 -c "import plistlib; p=plistlib.load(open('$plist_path','rb')); print(p.get('CFBundleShortVersionString', '1.0.0'))" 2>/dev/null || echo "1.0.0")
             
             bundle_id=$(echo "$raw_bundle_id" | tr '[:upper:]' '[:lower:]' | tr -cd '[:alnum:].-')
-            version=$(defaults read "$(pwd)/$app_path/Info.plist" CFBundleShortVersionString 2>/dev/null || echo "1.0.0")
 
             ldid -e "$app_path/$exec_name" > ent.plist 2>/dev/null || true
             if [ -s ent.plist ]; then

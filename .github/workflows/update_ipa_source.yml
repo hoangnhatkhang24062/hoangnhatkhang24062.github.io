@@ -1,0 +1,83 @@
+name: Auto Update IPA Source (apps.json)
+
+on:
+  push:
+    paths:
+      - 'ipa_files/*.ipa'
+
+permissions:
+  contents: write
+
+jobs:
+  update-json:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Generate apps.json from IPAs
+        run: |
+          mkdir -p ipa_icons
+          python3 - << 'EOF'
+          import os, json, zipfile, plistlib, glob, datetime
+
+          REPO_URL = "https://hoangnhatkhang24062.github.io"
+          apps = []
+
+          for ipa_path in sorted(glob.glob("ipa_files/*.ipa")):
+              filename = os.path.basename(ipa_path)
+              size = os.path.getsize(ipa_path)
+              mtime = datetime.datetime.fromtimestamp(os.path.getmtime(ipa_path)).strftime("%Y-%m-%d")
+
+              with zipfile.ZipFile(ipa_path, 'r') as z:
+                  plist_files = [f for f in z.namelist() if f.startswith("Payload/") and f.endswith(".app/Info.plist") and f.count("/") == 2]
+                  if not plist_files:
+                      continue
+                  plist_data = plistlib.loads(z.read(plist_files[0]))
+                  app_dir = os.path.dirname(plist_files[0])
+
+                  name = plist_data.get("CFBundleDisplayName") or plist_data.get("CFBundleName") or filename.replace(".ipa", "")
+                  bundle_id = plist_data.get("CFBundleIdentifier", f"com.khang.{filename}")
+                  version = plist_data.get("CFBundleShortVersionString", "1.0.0")
+
+                  # Tìm và trích xuất icon lớn nhất trong .app
+                  icon_url = f"{REPO_URL}/CydiaIcon.png"
+                  pngs = [f for f in z.namelist() if f.startswith(app_dir + "/AppIcon") and f.endswith(".png")]
+                  if pngs:
+                      best_icon = sorted(pngs, key=lambda x: z.getinfo(x).file_size, reverse=True)[0]
+                      icon_out = f"ipa_icons/{bundle_id}.png"
+                      with open(icon_out, "wb") as out_f:
+                          out_f.write(z.read(best_icon))
+                      icon_url = f"{REPO_URL}/{icon_out}"
+
+                  apps.append({
+                      "name": name,
+                      "bundleIdentifier": bundle_id,
+                      "developerName": "hoangnhatkhang24062",
+                      "version": version,
+                      "versionDate": mtime,
+                      "versionDescription": f"Phiên bản {version}",
+                      "downloadURL": f"{REPO_URL}/ipa_files/{filename}",
+                      "localizedDescription": f"{name} - Nguồn IPA của hoangnhatkhang24062",
+                      "iconURL": icon_url,
+                      "size": size
+                  })
+
+          source = {
+              "name": "hoangnhatkhang24062 IPA Source",
+              "identifier": "com.hoangnhatkhang24062.ipasource",
+              "sourceURL": f"{REPO_URL}/apps.json",
+              "apps": apps
+          }
+
+          with open("apps.json", "w", encoding="utf-8") as f:
+              json.dump(source, f, ensure_ascii=False, indent=2)
+          EOF
+
+      - name: Commit and Push apps.json
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add apps.json ipa_icons/
+          git commit -m "Auto update apps.json" || exit 0
+          git push

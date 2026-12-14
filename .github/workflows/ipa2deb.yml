@@ -43,28 +43,9 @@ jobs:
             cp -R "$app_path" build_deb/var/jb/Applications/
             chmod -R 0755 "build_deb/var/jb/Applications/$app_name"
 
-            cat <<EOF > build_deb/DEBIAN/control
-          Package: $bundle_id
-          Name: ${app_name%.app}
-          Version: $version
-          Architecture: iphoneos-arm64
-          Description: Converted from IPA
-          Maintainer: hoangnhatkhang24062
-          Author: hoangnhatkhang24062
-          Section: Applications
-          EOF
-
-            cat <<EOF > build_deb/DEBIAN/postinst
-          #!/bin/sh
-          /var/jb/usr/bin/uicache -p "/var/jb/Applications/$app_name"
-          exit 0
-          EOF
-
-            cat <<EOF > build_deb/DEBIAN/postrm
-          #!/bin/sh
-          /var/jb/usr/bin/uicache -u "/var/jb/Applications/$app_name"
-          exit 0
-          EOF
+            printf "Package: %s\nName: %s\nVersion: %s\nArchitecture: iphoneos-arm64\nDescription: Converted from IPA\nMaintainer: hoangnhatkhang24062\nAuthor: hoangnhatkhang24062\nSection: Applications\n" "$bundle_id" "${app_name%.app}" "$version" > build_deb/DEBIAN/control
+            printf "#!/bin/sh\n/var/jb/usr/bin/uicache -p \"/var/jb/Applications/%s\"\nexit 0\n" "$app_name" > build_deb/DEBIAN/postinst
+            printf "#!/bin/sh\n/var/jb/usr/bin/uicache -u \"/var/jb/Applications/%s\"\nexit 0\n" "$app_name" > build_deb/DEBIAN/postrm
 
             chmod 0755 build_deb/DEBIAN/postinst build_deb/DEBIAN/postrm
             dpkg-deb -b build_deb "debs/${clean_name}_${version}_iphoneos-arm64.deb"

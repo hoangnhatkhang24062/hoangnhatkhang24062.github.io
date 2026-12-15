@@ -172,6 +172,22 @@ Description: SafeLock screen for iOS 15/16 rootless
 Author: khanghoang
 Name: Safelock
 
+Package: com.khanghoang.safelock
+Version: 0.0.4
+Architecture: iphoneos-arm64
+Maintainer: khanghoang
+Installed-Size: 224
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader
+Filename: ./debs/com.khanghoang.safelock_0.0.4_iphoneos-arm64.deb
+Size: 12854
+MD5sum: 2aa750e3b2b9ba1bf09f83ebc694a001
+SHA1: b28a2e18b1b43d2f3f966cb23ba86433630e3905
+SHA256: 34ca5a03d3f3748e6fc2121e550ed7e988b546e98e460b5b552917aa3652aaed
+Section: Tweaks
+Description: SafeLock screen for iOS 15/16 rootless
+Author: khanghoang
+Name: Safelock
+
 Package: com.rpgfarm.a-shields
 Version: 1.7
 Architecture: iphoneos-arm64

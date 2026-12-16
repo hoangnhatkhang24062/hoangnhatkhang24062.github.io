@@ -4,7 +4,7 @@ Architecture: iphoneos-arm64
 Maintainer: Rosie
 Installed-Size: 432
 Depends: mobilesubstrate (>= 0.9.5000)
-Filename: ./debs/Enmity.Rootless.deb
+Filename: debs/Enmity.Rootless.deb
 Size: 77646
 MD5sum: 7b7e021c92d128ab0697faae91f6335c
 SHA1: 74ee3009cdf04dde1913e3fba612b3a266f223bf
@@ -20,7 +20,7 @@ Package: com.34306.trollforce
 Version: 1.2
 Architecture: iphoneos-arm64
 Maintainer: hoangnhatkhang24062
-Filename: ./debs/trollstar_1.2_1.2_iphoneos-arm64.deb
+Filename: debs/trollstar_1.2_1.2_iphoneos-arm64.deb
 Size: 1150736
 MD5sum: 5c58493fd1a11d3c0ab2042456ce1389
 SHA1: 576f151fe9ddf9b1154aa674603259e80bcff4e4
@@ -34,7 +34,7 @@ Package: com.alfie.trollinstallerx
 Version: 1.0.3
 Architecture: iphoneos-arm64
 Maintainer: hoangnhatkhang24062
-Filename: ./debs/trollinstallerx_1.0.3_iphoneos-arm64.deb
+Filename: debs/trollinstallerx_1.0.3_iphoneos-arm64.deb
 Size: 6880604
 MD5sum: 455f2702c4c269a70b6e3ffbc82f1f34
 SHA1: f4add79ecae84dc6a2a3973fd9183b622bb08e81
@@ -48,7 +48,7 @@ Package: com.dhinakg.trollinstallermdc
 Version: 1.0.5
 Architecture: iphoneos-arm64
 Maintainer: hoangnhatkhang24062
-Filename: ./debs/trollinstallermdc_1.0.5_iphoneos-arm64.deb
+Filename: debs/trollinstallermdc_1.0.5_iphoneos-arm64.deb
 Size: 219642
 MD5sum: b4ae5bfa2f2f872de276dff220891db7
 SHA1: 3b93ed1bf1b9d3ce09a8abc200feeeecc9499e7a
@@ -64,7 +64,7 @@ Architecture: iphoneos-arm64
 Maintainer: Eevee
 Installed-Size: 1732
 Depends: dev.theos.orion (>= 1.0.0), firmware (>= 14.0), org.swift.protobuf.swiftprotobuf (>= 1.29.0)
-Filename: ./debs/com.eevee.spotify_6.2.2_iphoneos-arm64.deb
+Filename: debs/com.eevee.spotify_6.2.2_iphoneos-arm64.deb
 Size: 451926
 MD5sum: 447422605a1d08f454dc7243f1ff8e68
 SHA1: 245e3bf6465691928f4536fcdb3d9036d05366a9
@@ -80,7 +80,7 @@ Architecture: iphoneos-arm64
 Maintainer: jaydenjcpy
 Installed-Size: 27408
 Depends: dev.theos.orion (>= 1.0.0), firmware (>= 16.1)
-Filename: ./debs/com.eevee.spotify_7.5.1_iphoneos-arm64.deb
+Filename: debs/com.eevee.spotify_7.5.1_iphoneos-arm64.deb
 Size: 2849076
 MD5sum: e7f7a024e786c47285f033d6a26d9514
 SHA1: f10d81ac4e8c2b3d8fae56d8e4b60e4e36dfec4c
@@ -97,7 +97,7 @@ Maintainer: Ivano Bilenchi <support@ib-soft.net>
 Depends: firmware (>= 4.0), findutils, apt | apt7
 Conflicts: org.altervista.exilecom.icleaner
 Replaces: org.altervista.exilecom.icleaner
-Filename: ./debs/com.exile90.icleanerpro_7.10.0_iphoneos-arm64.deb
+Filename: debs/com.exile90.icleanerpro_7.10.0_iphoneos-arm64.deb
 Size: 1259402
 MD5sum: 6bf10790aabb8bf265fd84726c967a9b
 SHA1: d0c239d59f2a9d4aa291e9048fc4614c7db59dce
@@ -114,7 +114,7 @@ Package: com.hammerandchisel.discord
 Version: 261.0
 Architecture: iphoneos-arm64
 Maintainer: hoangnhatkhang24062
-Filename: ./debs/enmity.1_261.0_iphoneos-arm64.deb
+Filename: debs/enmity.1_261.0_iphoneos-arm64.deb
 Size: 99516488
 MD5sum: 0940b3c76b915778ea5511c932c3db8c
 SHA1: 528979312368334a5fac1c1cfa2f6175853505c9
@@ -130,7 +130,7 @@ Architecture: iphoneos-arm64
 Maintainer: khanghoang
 Installed-Size: 80
 Depends: mobilesubstrate (>= 0.9.5000)
-Filename: ./debs/com.khanghoang.safelock_0.0.1-1+debug_iphoneos-arm64.deb
+Filename: debs/com.khanghoang.safelock_0.0.1-1+debug_iphoneos-arm64.deb
 Size: 10198
 MD5sum: 02d68141c09077bc1ce612224c98e793
 SHA1: 8d83db882f9418e610efa21cf030e31e5a0926bd
@@ -146,7 +146,7 @@ Architecture: iphoneos-arm64
 Maintainer: khanghoang
 Installed-Size: 156
 Depends: mobilesubstrate (>= 0.9.5000), preferenceloader
-Filename: ./debs/com.khanghoang.safelock_0.0.2_iphoneos-arm64.deb
+Filename: debs/com.khanghoang.safelock_0.0.2_iphoneos-arm64.deb
 Size: 10042
 MD5sum: 15b154adde19ee797c351944b0960c08
 SHA1: d2e12a388777dbdcc7c3bcc3392c8153b04db475
@@ -162,7 +162,7 @@ Architecture: iphoneos-arm64
 Maintainer: khanghoang
 Installed-Size: 224
 Depends: mobilesubstrate (>= 0.9.5000), preferenceloader
-Filename: ./debs/com.khanghoang.safelock_0.0.3_iphoneos-arm64.deb
+Filename: debs/com.khanghoang.safelock_0.0.3_iphoneos-arm64.deb
 Size: 11686
 MD5sum: 8ac2a07ca4a9796ac2e676c19dfe61b2
 SHA1: df5c12dded11e12ddd1e1b4e12dfe020fb8fdbd6
@@ -178,7 +178,7 @@ Architecture: iphoneos-arm64
 Maintainer: khanghoang
 Installed-Size: 224
 Depends: mobilesubstrate (>= 0.9.5000), preferenceloader
-Filename: ./debs/com.khanghoang.safelock_0.0.4_iphoneos-arm64.deb
+Filename: debs/com.khanghoang.safelock_0.0.4_iphoneos-arm64.deb
 Size: 12854
 MD5sum: 2aa750e3b2b9ba1bf09f83ebc694a001
 SHA1: b28a2e18b1b43d2f3f966cb23ba86433630e3905
@@ -194,7 +194,7 @@ Architecture: iphoneos-arm64
 Maintainer: khanghoang
 Installed-Size: 224
 Depends: mobilesubstrate (>= 0.9.5000), preferenceloader
-Filename: ./debs/com.khanghoang.safelock_0.0.5_iphoneos-arm64.deb
+Filename: debs/com.khanghoang.safelock_0.0.5_iphoneos-arm64.deb
 Size: 13526
 MD5sum: d76eff11f0f903af802cf0e39245b523
 SHA1: e3c63b8bc39443e265061287988cf40cd54d08a8
@@ -210,7 +210,7 @@ Architecture: iphoneos-arm64
 Maintainer: Baw Appie <pp121324@gmail.com>
 Installed-Size: 372
 Depends: mobilesubstrate, ws.hbang.alderis (>= 1.2)
-Filename: ./debs/com.rpgfarm.a-shields.deb
+Filename: debs/com.rpgfarm.a-shields.deb
 Size: 50306
 MD5sum: 1618bf8462218c6d07c171006ec48982
 SHA1: 49ea0d60f3e53ae1b0367ef7fedf1cdca4899c42
@@ -226,7 +226,7 @@ Architecture: iphoneos-arm64
 Maintainer: Baw Appie <pp121324@gmail.com>
 Installed-Size: 200
 Depends: mobilesubstrate, com.peterdev.libpddokdo
-Filename: ./debs/com.rpgfarm.simpledateview.deb
+Filename: debs/com.rpgfarm.simpledateview.deb
 Size: 7032
 MD5sum: 0202e15e3efc206445b12ea009f0a014
 SHA1: b5af2bb7b8754bdff5dcd7a433691996b7437d85
@@ -240,7 +240,7 @@ Package: com.spotify.client
 Version: 9.0.48
 Architecture: iphoneos-arm64
 Maintainer: hoangnhatkhang24062
-Filename: ./debs/eeveespotify-ios15_9.0.48_iphoneos-arm64.deb
+Filename: debs/eeveespotify-ios15_9.0.48_iphoneos-arm64.deb
 Size: 81202236
 MD5sum: c377a9d92c44928ce17834c85fff86ee
 SHA1: da8308ad566176dda324467189a34bc49b274d67
@@ -254,7 +254,7 @@ Package: com.straight-tamago.trollmisaka
 Version: 1.0
 Architecture: iphoneos-arm64
 Maintainer: hoangnhatkhang24062
-Filename: ./debs/trollmisaka-v2.0_1.0_iphoneos-arm64.deb
+Filename: debs/trollmisaka-v2.0_1.0_iphoneos-arm64.deb
 Size: 901750
 MD5sum: 40984cf7f4dee84c5d4cd298cd5e3035
 SHA1: 93f17802772fd3fc54b595b2c1cb47c2c9478d5c
@@ -268,7 +268,7 @@ Package: dev.rockylabs.trollinstaller
 Version: 1.0
 Architecture: iphoneos-arm64
 Maintainer: hoangnhatkhang24062
-Filename: ./debs/trollinstallerdark_1.0_iphoneos-arm64.deb
+Filename: debs/trollinstallerdark_1.0_iphoneos-arm64.deb
 Size: 6099940
 MD5sum: 77e3bf99949cc79f8f3799098942201a
 SHA1: d956330e7e0f39c27197532801f2f4e6445b7f8c
@@ -285,7 +285,7 @@ Maintainer: Traurige <hello@traurige.dev>
 Installed-Size: 432
 Depends: firmware (>= 13.0), mobilesubstrate, preferenceloader
 Conflicts: love.litten.batterybuddy
-Filename: ./debs/dev.traurige.batterybuddy_1.3.5_iphoneos-arm64.deb
+Filename: debs/dev.traurige.batterybuddy_1.3.5_iphoneos-arm64.deb
 Size: 36712
 MD5sum: cc6961e7809026f7a49c102a395509e4
 SHA1: a294d55e74a07a4aef183eff7aa09fe6d092908c
@@ -302,7 +302,7 @@ Maintainer: Traurige <hello@traurige.dev>
 Installed-Size: 400
 Depends: firmware (>= 14.0), mobilesubstrate, preferenceloader, com.mrgcgamer.libgcuniversal
 Conflicts: love.litten.eneko
-Filename: ./debs/dev.traurige.eneko_1.4_iphoneos-arm64.deb
+Filename: debs/dev.traurige.eneko_1.4_iphoneos-arm64.deb
 Size: 29412
 MD5sum: 5f8443d3c14f4aae25ca21afcfbbd111
 SHA1: d6058f80495ba85ed95dbe2fdd16b157cd9a0cdc
@@ -318,7 +318,7 @@ Architecture: iphoneos-arm64
 Maintainer: dylv
 Installed-Size: 4176
 Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 14.0), preferenceloader
-Filename: ./debs/dylv.liquidass_0.0.9a_iphoneos-arm64.deb
+Filename: debs/dylv.liquidass_0.0.9a_iphoneos-arm64.deb
 Size: 1431590
 MD5sum: 0e385fb4de26ebf2755ff95b08f8e298
 SHA1: 53e4b745780eb049455d8e4bb97200b9123aaa1e
@@ -335,7 +335,7 @@ Architecture: iphoneos-arm
 Maintainer: dylv
 Installed-Size: 4176
 Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 14.0), preferenceloader
-Filename: ./debs/dylv.liquidass_0.0.9a_iphoneos-arm.deb
+Filename: debs/dylv.liquidass_0.0.9a_iphoneos-arm.deb
 Size: 1431614
 MD5sum: 8015a700f6dd6e53df3505a40b17cc7e
 SHA1: df9f3a4befb24d502aab174f9cf1d1f03f1b2ae4
@@ -352,7 +352,7 @@ Architecture: iphoneos-arm64e
 Maintainer: dylv
 Installed-Size: 4176
 Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 14.0), preferenceloader
-Filename: ./debs/dylv.liquidass_0.0.9a_iphoneos-arm64e.deb
+Filename: debs/dylv.liquidass_0.0.9a_iphoneos-arm64e.deb
 Size: 1431672
 MD5sum: 1e62b50d090b6901b2b00dce8879dd91
 SHA1: c9469c399b30db1ad9170a5fabda179c17519647
@@ -367,7 +367,7 @@ Package: net.sourceloc.airtroller
 Version: 1.1.1
 Architecture: iphoneos-arm64
 Maintainer: hoangnhatkhang24062
-Filename: ./debs/airtroller-1.1.1_1.1.1_iphoneos-arm64.deb
+Filename: debs/airtroller-1.1.1_1.1.1_iphoneos-arm64.deb
 Size: 776950
 MD5sum: d08d900ab9523c7d1acd2f439a3e2a38
 SHA1: 32f39cd2b82517b974d5425b2e66dfeaf899b130
@@ -382,7 +382,7 @@ Version: 2.5.1
 Architecture: iphoneos-arm64
 Maintainer: Amy While <me@anamy.gay>
 Depends: firmware (>= 11.0), firmware(>=12.2) | org.swift.libswift (>=5.0), coreutils (>= 8.30-1), dpkg (>= 1.19.4-1), apt (>= 1.8.2), libzstd1
-Filename: ./debs/org.coolstar.sileo_2.5.1_iphoneos-arm64.deb
+Filename: debs/org.coolstar.sileo_2.5.1_iphoneos-arm64.deb
 Size: 2909972
 MD5sum: 1a63e7c8df30e616f11977a1fcb13797
 SHA1: c2ea7d3cd4f11a9a0f74c115d19df07c3e62f13f
@@ -398,7 +398,7 @@ Package: org.haxi0.derootifier
 Version: 1.3
 Architecture: iphoneos-arm64
 Maintainer: hoangnhatkhang24062
-Filename: ./debs/derootifier_1.3_1.3_iphoneos-arm64.deb
+Filename: debs/derootifier_1.3_1.3_iphoneos-arm64.deb
 Size: 1043438
 MD5sum: 79edef3dd1c12a2acb910828c098b391
 SHA1: 45306e0a7171a819ee11499c631a75bf372ddd2d
@@ -413,7 +413,7 @@ Version: 1.29.0
 Architecture: iphoneos-arm64
 Maintainer: eevee
 Installed-Size: 10116
-Filename: ./debs/org.swift.protobuf.swiftprotobuf_1.29.0_iphoneos-arm64.deb
+Filename: debs/org.swift.protobuf.swiftprotobuf_1.29.0_iphoneos-arm64.deb
 Size: 1446130
 MD5sum: 78e5915754b1068b212890ffe907dfd0
 SHA1: 6d0a4904f961407b2fbc7153bd9fae3dda27b8db
@@ -428,7 +428,7 @@ Package: palera1n
 Version: 3.0.0
 Architecture: iphoneos-arm64
 Maintainer: palera1n team
-Filename: ./debs/palera1n-iphoneos-arm64.deb
+Filename: debs/palera1n-iphoneos-arm64.deb
 Size: 3789984
 MD5sum: 96d296635fde4d820a8891fbcd5d1cdc
 SHA1: cab41c6b441dcaf5fc67900ab65b32508bedcf4f

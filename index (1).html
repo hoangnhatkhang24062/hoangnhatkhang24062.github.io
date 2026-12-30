@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jb by meomeo Repo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at top, #1b2735 0%, #090a0f 100%);
+            color: #f5f5f7;
+            text-align: center;
+            padding: 40px 15px;
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* Hiệu ứng tuyết rơi */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        /* Khung chứa chính hiệu ứng kính mờ */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 480px;
+            background: rgba(28, 28, 30, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            margin: 0 auto;
+            padding: 32px 24px;
+            border-radius: 26px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        .repo-logo {
+            width: 90px;
+            height: 90px;
+            border-radius: 22px;
+            margin-bottom: 14px;
+            box-shadow: 0 8px 24px rgba(0, 122, 255, 0.35);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            transition: transform 0.3s ease;
+        }
+        .repo-logo:hover {
+            transform: scale(1.06) rotate(3deg);
+        }
+        h1 {
+            font-size: 26px;
+            margin: 5px 0;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+        p {
+            font-size: 14px;
+            color: #a1a1aa;
+            line-height: 1.5;
+            margin: 8px 0 18px;
+        }
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #8e8e93;
+            margin: 26px 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .section-label::before, .section-label::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+        .btn {
+            display: block;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 14px;
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        /* Màu sắc các nút */
+        .btn-sileo { background: linear-gradient(135deg, #5e48f5, #4330c9); }
+        .btn-zebra { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .btn-irisin { background: linear-gradient(135deg, #10b981, #059669); }
+        
+        .btn-esign { background: linear-gradient(135deg, #2c2c2e, #1c1c1e); border-color: rgba(255,255,255,0.18); }
+        .btn-ksign { background: linear-gradient(135deg, #14b8a6, #0d9488); }
+        .btn-feather { background: linear-gradient(135deg, #ff453a, #d70015); }
+        .btn-altstore { background: linear-gradient(135deg, #0a84ff, #005bb5); }
+        .btn-sidestore { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+        .btn-copy { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(5px); }
+
+        /* Khung quảng cáo */
+        .ad {
+            margin: 22px auto 0;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .ad-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px 4px 2px 12px;
+            font-size: 11px;
+            color: #8e8e93;
+        }
+        .ad-close {
+            border: none;
+            background: none;
+            color: #d4d4d8;
+            font-size: 13px;
+            padding: 8px 10px;
+            cursor: pointer;
+        }
+        .ad-body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+        .ad-468 { position: relative; z-index: 2; max-width: 470px; margin: 0 auto 18px; }
+        .ad-160 { position: fixed; left: 8px; top: 50%; transform: translateY(-50%); width: 162px; margin: 0; z-index: 3; }
+        .ad-160r { position: fixed; right: 8px; top: 50%; transform: translateY(-50%); width: 162px; margin: 0; z-index: 3; }
+        .ad-728 { position: relative; z-index: 2; max-width: 730px; margin: 0 auto 18px; }
+        .ad-300 { max-width: 302px; }
+        .ad-bottom {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: env(safe-area-inset-bottom, 0px);
+            width: 322px;
+            margin: 0;
+            z-index: 10;
+            background: #1c1c1e;
+        }
+        body.has-bottom-ad { padding-bottom: 130px; }
+        @media (max-width: 839px) {
+            .ad-160, .ad-160r { position: relative; z-index: 2; left: auto; right: auto; top: auto; transform: none; margin: 18px auto 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="ad ad-468">
+        <div class="ad-bar">
+            <span>Quảng cáo</span>
+            <button type="button" class="ad-close" onclick="closeAd(this)">✕ Đóng</button>
+        </div>
+        <div class="ad-body">
+            <!-- Banner 468x60 (ID 33200514): chỉ tải khi màn hình đủ rộng -->
+            <script>
+                if (window.innerWidth >= 490 && window.innerWidth < 1080) {
+                    window.atOptions = {
+                        'key' : '2269461374b00a69292029224e837484',
+                        'format' : 'iframe',
+                        'height' : 60,
+                        'width' : 468,
+                        'params' : {}
+                    };
+                    document.write('<script data-cfasync="false" src="https://bauval.org/22/2269461374b00a69292029224e837484"><\/script>');
+                } else {
+                    document.currentScript.closest('.ad').remove();
+                }
+            </script>
+        </div>
+    </div>
+
+    <div class="ad ad-728">
+        <div class="ad-bar">
+            <span>Quảng cáo</span>
+            <button type="button" class="ad-close" onclick="closeAd(this)">✕ Đóng</button>
+        </div>
+        <div class="ad-body">
+            <!-- Banner 728x90 (ID 33200519): chỉ tải trên màn hình lớn -->
+            <script>
+                if (window.innerWidth >= 1080) {
+                    window.atOptions = {
+                        'key' : '83dd3ba5d16c13cc0bb3a5eb61ffb5a4',
+                        'format' : 'iframe',
+                        'height' : 90,
+                        'width' : 728,
+                        'params' : {}
+                    };
+                    document.write('<script data-cfasync="false" src="https://bauval.org/22/83dd3ba5d16c13cc0bb3a5eb61ffb5a4"><\/script>');
+                } else {
+                    document.currentScript.closest('.ad').remove();
+                }
+            </script>
+        </div>
+    </div>
+
+    <div class="container">
+        <img src="CydiaIcon.png" alt="Logo" class="repo-logo">
+        <h1>hoangnhatkhang24062</h1>
+        <div class="badge">iOS 15 - 16 • arm64 • Rootless / Roothide / Rootful</div>
+        <p>Repo by <strong>meomeo240615</strong><br>Kho lưu trữ Tweak & IPA chất lượng cao</p>
+
+        <div class="section-label">Jailbreak Repo</div>
+        <div class="btn-container">
+            <a class="btn btn-sileo" href="sileo://source/https://hoangnhatkhang24062.github.io">Add to Sileo</a>
+            <a class="btn btn-zebra" href="zbra://sources/add/https://hoangnhatkhang24062.github.io">Add to Zebra</a>
+            <a class="btn btn-irisin" href="irisin://add-repo?url=https://hoangnhatkhang24062.github.io">Add to Irisin</a>
+        </div>
+
+        <div class="ad ad-300">
+            <div class="ad-bar">
+                <span>Quảng cáo</span>
+                <button type="button" class="ad-close" onclick="closeAd(this)">✕ Đóng</button>
+            </div>
+            <div class="ad-body">
+                <!-- Banner 300x250 (ID 33200515) -->
+                <script>
+                    atOptions = {
+                        'key' : 'adcc4fffebfdc44c0900b2665b4e0847',
+                        'format' : 'iframe',
+                        'height' : 250,
+                        'width' : 300,
+                        'params' : {}
+                    };
+                </script>
+                <script data-cfasync="false" src="https://bauval.org/22/adcc4fffebfdc44c0900b2665b4e0847"></script>
+
+            </div>
+        </div>
+
+        <div class="section-label">IPA Source (No-JB / Sideload)</div>
+        <div class="btn-container">
+            <a class="btn btn-esign" href="esign://addsource?url=https://hoangnhatkhang24062.github.io/apps.json">Add to ESign</a>
+            <a class="btn btn-ksign" href="ksign://source/https://hoangnhatkhang24062.github.io/apps.json">Add to KSign</a>
+            <a class="btn btn-feather" href="feather://source/https://hoangnhatkhang24062.github.io/apps.json">Add to Feather</a>
+            <a class="btn btn-altstore" href="altstore://source?url=https://hoangnhatkhang24062.github.io/apps.json">Add to AltStore</a>
+            <a class="btn btn-sidestore" href="sidestore://source?url=https://hoangnhatkhang24062.github.io/apps.json">Add to SideStore</a>
+            <button class="btn btn-copy" onclick="copyUrl(this)">📋 Copy IPA Source URL</button>
+        </div>
+
+        <div class="ad ad-native">
+            <div class="ad-bar">
+                <span>Quảng cáo</span>
+                <button type="button" class="ad-close" onclick="closeAd(this)">✕ Đóng</button>
+            </div>
+            <div class="ad-body">
+                <!-- Native Banner (ID 33200513) -->
+                <script async data-cfasync="false" src="https://bauval.org/21/50ac85436e22b8cd86724120c5558ac3"></script>
+                <div id="container-50ac85436e22b8cd86724120c5558ac3" style="width:100%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ad ad-160">
+        <div class="ad-bar">
+            <span>Quảng cáo</span>
+            <button type="button" class="ad-close" onclick="closeAd(this)">✕ Đóng</button>
+        </div>
+        <div class="ad-body">
+            <!-- Banner 160x600 (ID 33200516): màn hình lớn nằm hai bên, điện thoại nằm cuối trang -->
+            <script>
+                if (window.innerWidth < 840 || window.innerHeight >= 650) {
+                    window.atOptions = {
+                        'key' : '5d84bcdff12e80682d12a73fce05572a',
+                        'format' : 'iframe',
+                        'height' : 600,
+                        'width' : 160,
+                        'params' : {}
+                    };
+                    document.write('<script data-cfasync="false" src="https://bauval.org/22/5d84bcdff12e80682d12a73fce05572a"><\/script>');
+                } else {
+                    document.currentScript.closest('.ad').remove();
+                }
+            </script>
+        </div>
+    </div>
+
+    <div class="ad ad-160r">
+        <div class="ad-bar">
+            <span>Quảng cáo</span>
+            <button type="button" class="ad-close" onclick="closeAd(this)">✕ Đóng</button>
+        </div>
+        <div class="ad-body">
+            <!-- Banner 160x300 (ID 33200517): màn hình lớn nằm hai bên, điện thoại nằm cuối trang -->
+            <script>
+                if (window.innerWidth < 840 || window.innerHeight >= 350) {
+                    window.atOptions = {
+                        'key' : '97f2d3f1fd6387e0932b894a4da3dbca',
+                        'format' : 'iframe',
+                        'height' : 300,
+                        'width' : 160,
+                        'params' : {}
+                    };
+                    document.write('<script data-cfasync="false" src="https://bauval.org/22/97f2d3f1fd6387e0932b894a4da3dbca"><\/script>');
+                } else {
+                    document.currentScript.closest('.ad').remove();
+                }
+            </script>
+        </div>
+    </div>
+
+    <div class="ad ad-bottom">
+            <div class="ad-bar">
+                <span>Quảng cáo</span>
+                <button type="button" class="ad-close" onclick="closeAd(this)">✕ Đóng</button>
+            </div>
+            <div class="ad-body">
+                <!-- Banner 320x50 (ID 33200518) -->
+                <script>
+                    atOptions = {
+                        'key' : 'af168328ac5df35eae7afaff9741cbb2',
+                        'format' : 'iframe',
+                        'height' : 50,
+                        'width' : 320,
+                        'params' : {}
+                    };
+                </script>
+                <script data-cfasync="false" src="https://bauval.org/22/af168328ac5df35eae7afaff9741cbb2"></script>
+
+            </div>
+        </div>
+
+    <script>
+        // 1. Hàm Copy đúng link apps.json
+        function copyUrl(btn) {
+            const url = 'https://hoangnhatkhang24062.github.io/apps.json';
+            navigator.clipboard.writeText(url).then(() => {
+                btn.innerText = '✓ Đã copy link nguồn IPA!';
+                btn.style.background = '#28a745';
+                setTimeout(() => {
+                    btn.innerText = '📋 Copy IPA Source URL';
+                    btn.style.background = 'rgba(255, 255, 255, 0.1)';
+                }, 2000);
+            }).catch(() => {
+                // Dự phòng cho trình duyệt cũ
+                const ta = document.createElement('textarea');
+                ta.value = url;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                btn.innerText = '✓ Đã copy link nguồn IPA!';
+                btn.style.background = '#28a745';
+                setTimeout(() => {
+                    btn.innerText = '📋 Copy IPA Source URL';
+                    btn.style.background = 'rgba(255, 255, 255, 0.1)';
+                }, 2000);
+            });
+        }
+
+        // 2. Hiệu ứng tuyết rơi mượt mà (Canvas)
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const snowflakes = [];
+        const snowflakeCount = 80; // Số lượng bông tuyết
+
+        for (let i = 0; i < snowflakeCount; i++) {
+            snowflakes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 3 + 1,
+                speedY: Math.random() * 1 + 0.5,
+                speedX: Math.random() * 0.6 - 0.3,
+                opacity: Math.random() * 0.6 + 0.3
+            });
+        }
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            for (let flake of snowflakes) {
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+                ctx.fill();
+
+                flake.y += flake.speedY;
+                flake.x += flake.speedX;
+
+                if (flake.y > height) {
+                    flake.y = -5;
+                    flake.x = Math.random() * width;
+                }
+                if (flake.x > width) flake.x = 0;
+                if (flake.x < 0) flake.x = width;
+            }
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+
+        // 3. Đóng quảng cáo
+        function closeAd(btn) {
+            const ad = btn.closest('.ad');
+            if (ad.classList.contains('ad-bottom')) {
+                document.body.classList.remove('has-bottom-ad');
+            }
+            ad.remove();
+        }
+
+        // Ẩn khung nào chưa dán code
+        document.querySelectorAll('.ad').forEach(ad => {
+            if (!ad.querySelector('.ad-body').children.length) ad.remove();
+        });
+        if (document.querySelector('.ad-bottom')) {
+            document.body.classList.add('has-bottom-ad');
+        }
+    </script>
+</body>
+</html>
